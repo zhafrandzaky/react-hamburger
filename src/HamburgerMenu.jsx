@@ -4,9 +4,9 @@ import './HamburgerMenu.css'
 
 const NAV_ITEMS = [
     { label: 'Home', href: '/' },
-    { label: 'Projects', href: '/' },
-    { label: 'About', href: '/' },
-    { label: 'Contact', href: '/' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'About', href: '#about' },
+    { label: 'Contact', href: '#contact' },
 ]
 
 const SOCIAL_ITEMS = [
