@@ -1,37 +1,60 @@
+import { useCallback, useMemo, useState } from 'react'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import HamburgerMenu from './HamburgerMenu'
 import CurveTransition from './CurveTransition'
+import About from './pages/About'
+import Contact from './pages/Contact'
+import Home from './pages/Home'
+import Projects from './pages/Projects'
 import './App.css'
 
+const ROUTE_TITLES = {
+    '/': 'Home',
+    '/projects': 'Projects',
+    '/about': 'About',
+    '/contact': 'Contact',
+}
+
 function App() {
+    const location = useLocation()
+    const navigate = useNavigate()
+    const [transitionId, setTransitionId] = useState(0)
+
+    const title =
+        location.state?.title ??
+        ROUTE_TITLES[location.pathname] ??
+        'Home'
+    const transitionKey = useMemo(() => transitionId, [transitionId])
+
+    const handleNavigate = useCallback(
+        (item) => {
+            if (!item?.to) {
+                return
+            }
+
+            if (item.to === location.pathname) {
+                setTransitionId((value) => value + 1)
+                return
+            }
+
+            navigate(item.to, {
+                state: { title: item.label ?? ROUTE_TITLES[item.to] ?? 'Home' },
+            })
+            setTransitionId((value) => value + 1)
+        },
+        [location.pathname, navigate]
+    )
+
     return (
         <>
-            <HamburgerMenu />
-            <CurveTransition title="Home">
-                <section className="curve-hero">
-                    <p className="curve-eyebrow">Curve Transition</p>
-                    <h2 className="curve-headline">
-                        Fluid curves that punctuate every page shift.
-                    </h2>
-                    <p className="curve-subtitle">
-                        This wrapper recreates the sweeping SVG morph and route
-                        label animation from the curve transition page.
-                    </p>
-                    <div className="curve-status">
-                        <span className="curve-status-dot" />
-                        <span className="curve-status-text">
-                            Transition active
-                        </span>
-                    </div>
-                    <div className="curve-tags">
-                        <span className="curve-tag">SVG Morph</span>
-                        <span className="curve-tag">Framer Motion</span>
-                        <span className="curve-tag">GSAP Menu</span>
-                    </div>
-                    <p className="curve-note">
-                        Klik tombol hamburger di pojok kanan atas untuk membuka
-                        menu.
-                    </p>
-                </section>
+            <HamburgerMenu onNavigate={handleNavigate} />
+            <CurveTransition title={title} transitionKey={transitionKey}>
+                <Routes location={location}>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/contact" element={<Contact />} />
+                </Routes>
             </CurveTransition>
         </>
     )

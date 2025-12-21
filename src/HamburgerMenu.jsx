@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { gsap } from 'gsap'
 import './HamburgerMenu.css'
 
 const NAV_ITEMS = [
-    { label: 'Home', href: '/' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', to: '/' },
+    { label: 'Projects', to: '/projects' },
+    { label: 'About', to: '/about' },
+    { label: 'Contact', to: '/contact' },
 ]
 
 const SOCIAL_ITEMS = [
@@ -76,7 +77,7 @@ const SOCIAL_ITEMS = [
     },
 ]
 
-function HamburgerMenu() {
+function HamburgerMenu({ onNavigate }) {
     const rootRef = useRef(null)
     const overlayRef = useRef(null)
     const circleRef = useRef(null)
@@ -254,18 +255,26 @@ function HamburgerMenu() {
         }
     }, [isOpen])
 
-    const closeMenu = () => {
+    const closeMenuImmediately = () => {
         const timeline = menuTimeline.current
         if (!timeline) {
             return
         }
 
         setIsOpen(false)
-        timeline.reverse()
+        setIsOverlayVisible(false)
+        timeline.pause(0)
+        gsap.set(overlayRef.current, {
+            visibility: 'hidden',
+            scale: 0,
+            pointerEvents: 'none',
+        })
     }
 
-    const handleNavClick = () => {
-        closeMenu()
+    const handleNavClick = (event, item) => {
+        event.preventDefault()
+        onNavigate?.(item)
+        closeMenuImmediately()
     }
 
     const handleHoverMove = (event) => {
@@ -332,17 +341,17 @@ function HamburgerMenu() {
                 </div>
                 <nav className="hm-nav">
                     {NAV_ITEMS.map((item, index) => (
-                        <a
-                            key={item.href}
+                        <Link
+                            key={item.to}
                             ref={(node) => {
                                 navRefs.current[index] = node
                             }}
-                            href={item.href}
+                            to={item.to}
                             className="hm-nav-link"
-                            onClick={handleNavClick}
+                            onClick={(event) => handleNavClick(event, item)}
                         >
                             <span className="hm-nav-text">{item.label}</span>
-                        </a>
+                        </Link>
                     ))}
                     <div className="hm-social">
                         {SOCIAL_ITEMS.map((item, index) => (

@@ -2,30 +2,28 @@ import { useEffect, useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import './CurveTransition.css'
 
+const MotionDiv = motion.div
+const MotionMain = motion.main
+const MotionPath = motion.path
+const MotionSvg = motion.svg
+
 const routeVariants = {
     initial: {
-        opacity: 1,
+        opacity: 0,
+        top: '50%',
     },
     enter: {
-        opacity: 0,
-        top: -100,
+        opacity: [0, 1, 1, 0],
+        top: '50%',
         transition: {
-            duration: 0.6,
-            delay: 0.3,
+            duration: 0.9,
+            times: [0, 0.25, 0.75, 1],
             ease: [0.76, 0, 0.24, 1],
-        },
-        transitionEnd: {
-            top: '47.5%',
         },
     },
     exit: {
-        opacity: 1,
-        top: '40%',
-        transition: {
-            duration: 0.4,
-            delay: 0.3,
-            ease: [0.33, 1, 0.68, 1],
-        },
+        opacity: 0,
+        top: '50%',
     },
 }
 
@@ -130,15 +128,17 @@ const CurveSvg = ({ width, height }) => {
     )
 
     return (
-        <motion.svg className="svg" {...motionProps(curveVariants)}>
-            <motion.path {...motionProps(buildPathVariants(startPath, endPath))} />
-        </motion.svg>
+        <MotionSvg className="svg" {...motionProps(curveVariants)}>
+            <MotionPath
+                {...motionProps(buildPathVariants(startPath, endPath))}
+            />
+        </MotionSvg>
     )
 }
 
-function CurveTransition({ title = 'Home', children }) {
-    const [isDone, setIsDone] = useState(false)
+function CurveTransition({ title = 'Home', transitionKey, children }) {
     const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
+    const animationKey = transitionKey ?? title
 
     useEffect(() => {
         const handleResize = () => {
@@ -156,24 +156,31 @@ function CurveTransition({ title = 'Home', children }) {
 
     return (
         <div className="page curve">
-            <motion.div
-                className={`route${isDone ? ' is-hidden' : ''}`}
-                onAnimationStart={() => setIsDone(false)}
-                onAnimationComplete={() => setIsDone(true)}
+            <MotionDiv
+                key={`route-${animationKey}`}
+                className="route"
                 {...motionProps(routeVariants)}
             >
                 <h1 className="heading1 curve-title">{title}</h1>
-            </motion.div>
+            </MotionDiv>
             <div
                 className="background"
                 style={{ opacity: Number(dimensions.width === 0) }}
             />
             {dimensions.width !== 0 && dimensions.height !== 0 && (
-                <CurveSvg width={dimensions.width} height={dimensions.height} />
+                <CurveSvg
+                    key={`curve-${animationKey}`}
+                    width={dimensions.width}
+                    height={dimensions.height}
+                />
             )}
-            <motion.main className="curve-main" {...motionProps(mainVariants)}>
+            <MotionMain
+                key={`main-${animationKey}`}
+                className="curve-main"
+                {...motionProps(mainVariants)}
+            >
                 {children}
-            </motion.main>
+            </MotionMain>
         </div>
     )
 }

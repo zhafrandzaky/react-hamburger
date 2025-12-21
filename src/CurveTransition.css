@@ -34,7 +34,7 @@
     width: 100vw;
     height: calc(100vh + 600px);
     pointer-events: none;
-    z-index: 500;
+    z-index: 750;
 }
 
 .curve .svg {
@@ -49,15 +49,12 @@
 .curve .route {
     position: fixed;
     left: 50%;
-    top: 40%;
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
     text-align: center;
     color: var(--curve-white);
-    z-index: 600;
-}
-
-.curve .route.is-hidden {
-    display: none;
+    z-index: 800;
+    pointer-events: none;
 }
 
 .curve .heading1 {
