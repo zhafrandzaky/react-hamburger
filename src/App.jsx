@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import HamburgerMenu from './HamburgerMenu'
 import CurveTransition from './CurveTransition'
+import TargetCursor from './TargetCursor'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Home from './pages/Home'
@@ -47,6 +48,7 @@ function App() {
 
     return (
         <>
+            <TargetCursor />
             <HamburgerMenu onNavigate={handleNavigate} />
             <CurveTransition title={title} transitionKey={transitionKey}>
                 <Routes location={location}>
