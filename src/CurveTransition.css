@@ -1,0 +1,83 @@
+.page.curve {
+    --curve-black: #111111;
+    --curve-white: #ffffff;
+    --curve-blue: #0034eb;
+    --curve-green: #22c55e;
+    --curve-x-pad: clamp(20px, 8vw, 100px);
+    --curve-y-pad: clamp(20px, 8vh, 100px);
+    background: radial-gradient(
+            120% 120% at 80% 10%,
+            rgba(0, 52, 235, 0.12) 0%,
+            rgba(255, 255, 255, 0.96) 45%,
+            rgba(255, 255, 255, 1) 100%
+        )
+        var(--curve-white);
+    color: var(--curve-black);
+    font-family: 'Clash Display', sans-serif;
+    min-height: 100vh;
+    position: relative;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+.page.curve *,
+.page.curve *::before,
+.page.curve *::after {
+    box-sizing: border-box;
+}
+
+.curve .background,
+.curve .svg {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: calc(100vh + 600px);
+    pointer-events: none;
+    z-index: 500;
+}
+
+.curve .svg {
+    fill: var(--curve-black);
+}
+
+.curve .background {
+    background-color: var(--curve-black);
+    transition: opacity 0s linear 0.1s;
+}
+
+.curve .route {
+    position: fixed;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--curve-white);
+    z-index: 600;
+}
+
+.curve .route.is-hidden {
+    display: none;
+}
+
+.curve .heading1 {
+    font-size: clamp(3rem, 6vw, 8rem);
+    font-weight: 590;
+    letter-spacing: 0.01em;
+}
+
+.curve .curve-title {
+    margin: 0;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.curve-main {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    padding: var(--curve-y-pad) var(--curve-x-pad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,29 +1,38 @@
 import HamburgerMenu from './HamburgerMenu'
+import CurveTransition from './CurveTransition'
 import './App.css'
 
 function App() {
     return (
         <>
             <HamburgerMenu />
-            <div
-                style={{
-                    padding: '0 40px',
-                    minHeight: '100vh',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexDirection: 'column',
-                    textAlign: 'center',
-                    gap: '6px',
-                }}
-            >
-                <h1 style={{ wordSpacing: '16px', margin: 0 }}>
-                    Hamburger Menu Demo
-                </h1>
-                <h2 style={{ wordSpacing: '8px', margin: 0 }}>
-                    Klik tombol hamburger di pojok kanan atas untuk membuka menu
-                </h2>
-            </div>
+            <CurveTransition title="Home">
+                <section className="curve-hero">
+                    <p className="curve-eyebrow">Curve Transition</p>
+                    <h2 className="curve-headline">
+                        Fluid curves that punctuate every page shift.
+                    </h2>
+                    <p className="curve-subtitle">
+                        This wrapper recreates the sweeping SVG morph and route
+                        label animation from the curve transition page.
+                    </p>
+                    <div className="curve-status">
+                        <span className="curve-status-dot" />
+                        <span className="curve-status-text">
+                            Transition active
+                        </span>
+                    </div>
+                    <div className="curve-tags">
+                        <span className="curve-tag">SVG Morph</span>
+                        <span className="curve-tag">Framer Motion</span>
+                        <span className="curve-tag">GSAP Menu</span>
+                    </div>
+                    <p className="curve-note">
+                        Klik tombol hamburger di pojok kanan atas untuk membuka
+                        menu.
+                    </p>
+                </section>
+            </CurveTransition>
         </>
     )
 }
