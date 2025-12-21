@@ -1,4 +1,4 @@
-# React Hamburger Menu + Curve Transition
+# React Hamburger Menu + Curve Transitions
 
 Template menu hamburger dengan animasi modern, curve transition page, dan custom target cursor.
 
